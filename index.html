@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAYLIST BOX 1994</title>
+<style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#111;color:#fff;margin:0;padding:20px}
+    .container{max-width:1000px;margin:0 auto}
+    h1{margin:0 0 12px}
+    #player{width:100%;margin-bottom:16px}
+    #playlist{list-style:none;padding:0;margin:0}
+    .song-item{display:flex;align-items:center;gap:12px;padding:8px;border-bottom:1px solid #222;cursor:pointer}
+    .song-item:hover{background:#1a1a1a}
+    .song-item.active{background:#254a5a}
+    .thumb{width:60px;height:60px;object-fit:cover;border-radius:6px;background:#333}
+    .title{flex:1;word-break:break-word}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>PLAYLIST BOX 1994</h1>
+  <audio id="player" controls></audio>
+  <ul id="playlist"></ul>
+</div>
+
+<script>
+const tracks = [
+  "2 Brothers On The 4th Floor Dreams (Will Come Alive)",
+  "2 Brothers On The 4th Floor Feat. Des'Ray And D-Rock Let Me Be Free (Extended Version)",
+  "Afrika Bambaataa Pupunanny (Euro Extended Mix)",
+  "Anticappella Feat. MC Fixx It Move Your Body (Extended Mix)",
+  "Baffa, Paganini Rush to the Moon (The Rocket Version)",
+  "BLAST feat V D C Sex and infidelity 1995",
+  "Blast Featuring V.D.C. Crazy Man (F.O.S. In Progress)",
+  "Bobby Brown Two Can Play that game",
+  "Cappella Move It Up (KM 1972)",
+  "Cappella Move On Baby (Razor Mix)",
+  "Cappella U & Me (House Mix)",
+  "Captain Hollywood Project Flying High (radio mix)",
+  "CB Milton Hold On (Euro Edit)",
+  "CB Milton It's A Loving Thing (Continental Club Mix)",
+  "Centory Point Of No Return (The 12 Inch)",
+  "Corona The Rhythm Of The Night (Club Mix)",
+  "Crystal Waters - 100 Pure Love",
+  "Da Blitz Let Me Be (Let Me Mix)",
+  "Da Blitz Take My Way (D.J. Gabry Ponte Version)",
+  "DJ Bobo Everybody (4 On the Floor Mix)",
+  "DJ Bobo Let yourself be free",
+  "DJ H. feat. Stefy My Body (Dance Mix)",
+  "DJ Miko - What's Up",
+  "Dr. Alban Look Who's Talking (Stone's Clubmix)",
+  "Dynamic Base Make Me Wonder (Stock-House Mix)",
+  "Elton John, RuPaul Don't Go Breaking My Heart",
+  "Everything But The Girl - Missing",
+  "Fishbone Beat Save the Planet (Electric Club Mix)",
+  "G.E.M. Yo Te Siento Asi (EShort)",
+  "Happiness Happiness - Love (Extended Mix) (90's Dance Music)",
+  "Ice Mc - Think About The Way (Extended Mix)",
+  "ICE MC It's A Rainy Day (Euro Club Mix)",
+  "In Sense Out Pumpin Jumpin",
+  "Jam & Spoon Feat. Plavka Right In The Night (Fall In Love With Music)",
+  "Jam & Spoon Featuring Plavka Find Me (Odyssey To Anyoona)",
+  "Jamiroquai Space Cowboy (David Morales Mix)",
+  "Jovanotti Jovanotti - Penso Positivo (Remix) 1993",
+  "JT Company Feat. Greg Girigorie Wet (Lanotte Mix)",
+  "Loft Love Is Magic (Original Version)",
+  "Los Locos El Meneaito",
+  "Marvellous Melodicos - Sing, Oh!",
+  "Mato Grosso Pyramid (The Deluge Mix)",
+  "Mauro Pilato & Max Monti Gam Gam (Milan Version)",
+  "Molella Change (Scream Mix)",
+  "Netzwerk Passion (Extended 12\" Mix)",
+  "No Name Promise (Saturday Mix)",
+  "Playahitty The Summer is Magic",
+  "Reel 2 Real Featuring The Mad Stuntman I Like To Move It (Erick \"More\" Club Mix)",
+  "Sharada House Gang Gipsy Boy (House Mix)",
+  "Systematic Love Is The Answer (Club Mix)",
+  "Taleesa I Found Luv (Time Mix)",
+  "The DOG Come On Let's Go (Imperial Mix)",
+  "The Outhere Brothers La La La Hey Hey (Ohb Extended Mix)",
+  "Tony Di Bart The Real Thing",
+];
+
+const playlistEl = document.getElementById("playlist");
+const player = document.getElementById("player");
+const placeholder = "placeholder.jpg";
+
+function makeSafePath(name, ext){
+    return encodeURI(name + "." + ext);
+}
+
+tracks.forEach(name => {
+    const li = document.createElement("li");
+    li.className = "song-item";
+
+    const jpg = makeSafePath(name, "jpg");
+    const mp3 = makeSafePath(name, "mp3");
+
+    const img = document.createElement("img");
+    img.className = "thumb";
+    img.src = jpg;
+    img.alt = name;
+    img.onerror = function(){
+        if (placeholder) this.src = placeholder;
+        else this.style.display = "none";
+    };
+
+    const span = document.createElement("div");
+    span.className = "title";
+    span.textContent = name;
+
+    li.appendChild(img);
+    li.appendChild(span);
+
+    li.addEventListener("click", () => {
+        player.src = mp3;
+        player.load();
+        player.play().catch(()=>{});
+        document.querySelectorAll(".song-item").forEach(n=>n.classList.remove("active"));
+        li.classList.add("active");
+        window.scrollTo({top:0,behavior:"smooth"});
+    });
+
+    playlistEl.appendChild(li);
+});
+</script>
+</body>
+</html>
